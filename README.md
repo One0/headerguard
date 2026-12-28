@@ -1,6 +1,6 @@
 # HeaderGuard
 
-![CI](https://github.com/YourUsername/headerguard/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/One0/headerguard/actions/workflows/ci.yml/badge.svg)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
