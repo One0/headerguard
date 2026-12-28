@@ -1,0 +1,47 @@
+name: CI
+
+# Uruchamiaj pipeline przy każdym pushu do main oraz przy Pull Requestach
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+# Zasada najmniejszych uprawnień (Least Privilege) – dobra praktyka AppSec:
+# Ten workflow potrzebuje tylko odczytu kodu, nic więcej.
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Pobierz kod z repozytorium
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Zainstaluj Pythona 3.11
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      # 3. Zainstaluj nasz projekt wraz z narzędziami developerskimi
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      # 4. Sprawdź kod linterem (styl, błędy, reguły bezpieczeństwa S)
+      - name: Run Ruff lint
+        run: ruff check .
+
+      # 5. Sprawdź formatowanie kodu
+      - name: Run Ruff format check
+        run: ruff format --check .
+
+      # 6. Uruchom testy jednostkowe
+      - name: Run Pytest
+        run: pytest
